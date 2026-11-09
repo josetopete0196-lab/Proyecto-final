@@ -2,23 +2,16 @@
 
 namespace Database\Factories;
 
-use App\Models\Subject;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/**
- * @extends Factory<Subject>
- */
 class SubjectFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
         return [
-            //
+            'name' => fake()->randomElement(['Matemáticas', 'Programación', 'Física', 'Inglés', 'Bases de Datos', 'Historia']),
+            'teacher' => fake()->name(),
+            'color' => fake()->hexColor(),
         ];
     }
 }
